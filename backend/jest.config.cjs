@@ -17,5 +17,22 @@ module.exports = {
   setupFiles: ["dotenv/config"],
   setupFilesAfterEnv: ["./scripts/jest-setup-after-env.js"],
   testTimeout: 20_000,
-  passWithNoTests: true
+  passWithNoTests: false,
+  // Coverage configuration
+  collectCoverage: false, // Enable via --coverage flag
+  collectCoverageFrom: [
+    "src/**/*.ts",
+    "!src/**/*.d.ts",
+    "!src/**/index.ts",
+  ],
+  coverageDirectory: "coverage",
+  coverageReporters: ["text", "lcov", "html", "json-summary"],
+  coverageThreshold: {
+    global: {
+      branches: 50,
+      functions: 50,
+      lines: 50,
+      statements: 50,
+    },
+  },
 };
